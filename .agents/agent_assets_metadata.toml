@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "sHDb5iIaP9XnTL9lk1mm4"
+uri = "file://.agents/outputs/bevarah-solutions-complete-source.zip"
+type = "unspecified"
+title = "Bevarah Solutions — Complete Source Code"
+description = "Complete downloadable project source, including the website, shared workspace libraries, configuration, lockfile, and project assets. Dependencies and generated build output are excluded."
+logical_id = "31ac330b-bcb6-46ac-8516-3e52c3cd222d"
+content_hash = "sha256:ef9a913bdc2e1749515316af991919bc8e04fa19134074f60c24297d0df08f4a"
+size = 261535
+mtime_ms = 1789372969929
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:2cc00acb-b653-4e6b-a312-bb2a35cbebd6/31ac330b-bcb6-46ac-8516-3e52c3cd222d/c8cb5c73-bc51-45d7-8e9c-485b2b640eea"
+storage_version_token = "1789372979737572"
+content_type = "application/octet-stream"

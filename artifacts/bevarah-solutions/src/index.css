@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono-app);
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+:root {
+  --background: 42 44% 97%;
+  --foreground: 224 44% 17%;
+  --border: 220 21% 88%;
+  --input: 220 21% 88%;
+  --ring: 186 80% 44%;
+  --card: 42 40% 99%;
+  --card-foreground: 224 44% 17%;
+  --primary: 258 56% 52%;
+  --primary-foreground: 42 44% 97%;
+  --secondary: 220 26% 93%;
+  --secondary-foreground: 224 44% 17%;
+  --muted: 220 18% 93%;
+  --muted-foreground: 222 15% 48%;
+  --accent: 184 74% 45%;
+  --accent-foreground: 224 44% 17%;
+  --font-body: 'Manrope', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono-app: 'DM Mono', monospace;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 224 44% 17%;
+  --foreground: 42 44% 97%;
+  --border: 220 20% 28%;
+  --input: 220 20% 28%;
+  --ring: 184 74% 45%;
+  --card: 224 40% 21%;
+  --card-foreground: 42 44% 97%;
+  --primary: 258 56% 65%;
+  --primary-foreground: 224 44% 17%;
+  --secondary: 220 20% 28%;
+  --secondary-foreground: 42 44% 97%;
+  --muted: 220 20% 28%;
+  --muted-foreground: 220 15% 72%;
+  --accent: 184 74% 52%;
+  --accent-foreground: 224 44% 17%;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+  ::selection { background: hsl(var(--accent) / .25); color: hsl(var(--foreground)); }
+}
+
+@keyframes float-orb {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -14px, 0) scale(1.02); }
+}
+@keyframes drift {
+  0% { transform: translate3d(-8%, -2%, 0) rotate(0deg); }
+  50% { transform: translate3d(8%, 4%, 0) rotate(4deg); }
+  100% { transform: translate3d(-8%, -2%, 0) rotate(0deg); }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono-app { font-family: var(--font-mono-app); }
+.gradient-text {
+  background: linear-gradient(105deg, hsl(258 62% 51%), hsl(194 77% 43%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-grid {
+  background-image: linear-gradient(hsl(224 44% 17% / .07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(224 44% 17% / .07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black 15%, transparent 92%);
+}
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+}
+.glow-orb { animation: float-orb 7s ease-in-out infinite; }
+.reveal { animation: reveal-up .7s cubic-bezier(.22, 1, .36, 1) both; }
+.reveal-delay-1 { animation-delay: .12s; }
+.reveal-delay-2 { animation-delay: .22s; }
+.reveal-delay-3 { animation-delay: .34s; }
+.section-line { height: 1px; background: linear-gradient(90deg, transparent, hsl(224 44% 17% / .16), transparent); }
+.focus-ring:focus-visible { outline: 3px solid hsl(var(--accent) / .55); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,5 +1,5 @@
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
-import brandLogo from '@assets/MyLOGO_1789450386678.png';
+import brandLogo from '@assets/MyLOGO_1789450386678_no_bg.png';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -97,7 +97,7 @@ function Home() {
             aria-label="Back to top"
             data-testid="button-logo-top"
           >
-            <BrandLogo className="h-[54px] w-[82px] rounded-xl bg-white/90 shadow-[0_9px_20px_rgba(32,38,66,.12)] sm:h-[58px] sm:w-[88px]" />
+            <BrandLogo className="h-[54px] w-[82px] sm:h-[58px] sm:w-[88px]" />
           </button>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
@@ -427,7 +427,7 @@ function Internships() {
       <header className="border-b border-[#202642]/10 bg-[#fbfaf6]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-10">
           <button type="button" onClick={() => setLocation('/')} className="focus-ring rounded-xl" aria-label="Back to Bevarah Solutions home" data-testid="button-internships-logo">
-            <BrandLogo className="h-[54px] w-[82px] rounded-xl bg-white/90 shadow-[0_9px_20px_rgba(32,38,66,.12)] sm:h-[58px] sm:w-[88px]" />
+            <BrandLogo className="h-[54px] w-[82px] sm:h-[58px] sm:w-[88px]" />
           </button>
           <button type="button" onClick={() => setLocation('/')} className="focus-ring inline-flex items-center gap-2 text-[12px] font-bold text-[#202642]/65 transition-colors hover:text-[#202642]" data-testid="button-internships-home">
             <ArrowLeft size={15} /> Back to home

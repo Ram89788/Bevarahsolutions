@@ -24,6 +24,93 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /internship-applications/resume-upload-url:
+    post:
+      operationId: requestInternshipResumeUpload
+      tags: [internship-applications]
+      summary: Request a private upload URL for an internship resume
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InternshipResumeUploadInput"
+      responses:
+        "200":
+          description: Upload URL created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternshipResumeUploadResponse"
+        "400":
+          description: Invalid upload metadata
+  /internship-applications:
+    post:
+      operationId: createInternshipApplication
+      tags: [internship-applications]
+      summary: Submit an internship application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InternshipApplicationInput"
+      responses:
+        "201":
+          description: Application received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternshipApplicationCreatedResponse"
+        "400":
+          description: Invalid application
+        "500":
+          description: Application could not be stored
+    get:
+      operationId: listInternshipApplications
+      tags: [internship-applications]
+      summary: List internship applications for the Bevarah team
+      parameters:
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+          description: Internal access key backed by the server session secret.
+      responses:
+        "200":
+          description: Applications ordered newest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/InternshipApplication"
+        "401":
+          description: Missing or invalid internal access key
+  /internship-applications/{applicationId}/resume:
+    get:
+      operationId: getInternshipApplicationResume
+      tags: [internship-applications]
+      summary: Download an applicant resume for internal review
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "302":
+          description: Redirect to a short-lived private download URL
+        "401":
+          description: Missing or invalid internal access key
+        "404":
+          description: Application or resume not found
 components:
   schemas:
     HealthStatus:
@@ -33,4 +120,126 @@ components:
           type: string
       required:
         - status
+    InternshipResumeUploadInput:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        size:
+          type: integer
+          minimum: 1
+          maximum: 5242880
+        contentType:
+          type: string
+          enum:
+            - application/pdf
+            - application/msword
+            - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    InternshipResumeUploadResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
+          pattern: "^/objects/.+"
+    InternshipApplicationInput:
+      type: object
+      required:
+        - fullName
+        - email
+        - phone
+        - college
+        - degree
+        - branch
+        - yearSemester
+        - domain
+        - duration
+        - resumeObjectPath
+        - resumeName
+        - resumeContentType
+        - resumeSize
+      properties:
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          minLength: 7
+          maxLength: 30
+        college:
+          type: string
+          minLength: 2
+          maxLength: 180
+        degree:
+          type: string
+          minLength: 1
+          maxLength: 80
+        branch:
+          type: string
+          minLength: 2
+          maxLength: 120
+        yearSemester:
+          type: string
+          minLength: 1
+          maxLength: 80
+        domain:
+          type: string
+          minLength: 1
+          maxLength: 80
+        duration:
+          type: string
+          minLength: 1
+          maxLength: 40
+        profileLink:
+          type: ["string", "null"]
+          format: uri
+          maxLength: 500
+        resumeObjectPath:
+          type: string
+          pattern: "^/objects/.+"
+        resumeName:
+          type: string
+          minLength: 1
+          maxLength: 160
+        resumeContentType:
+          type: string
+          enum:
+            - application/pdf
+            - application/msword
+            - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+        resumeSize:
+          type: integer
+          minimum: 1
+          maximum: 5242880
+    InternshipApplicationCreatedResponse:
+      type: object
+      required: [id, receivedAt]
+      properties:
+        id:
+          type: integer
+        receivedAt:
+          type: string
+          format: date-time
+    InternshipApplication:
+      allOf:
+        - $ref: "#/components/schemas/InternshipApplicationInput"
+        - type: object
+          required: [id, createdAt]
+          properties:
+            id:
+              type: integer
+            createdAt:
+              type: string
+              format: date-time
 

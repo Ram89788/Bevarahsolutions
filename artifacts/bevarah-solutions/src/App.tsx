@@ -399,6 +399,8 @@ function Home() {
 
 function Internships() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [, setLocation] = useLocation();
 
   useEffect(() => {
@@ -413,10 +415,76 @@ function Internships() {
     meta.setAttribute('content', description);
   }, []);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
-    event.currentTarget.reset();
+    if (submitting) {
+      return;
+    }
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const resume = formData.get('resume');
+    if (!(resume instanceof File) || resume.size === 0) {
+      setSubmitError('Please attach your resume before submitting.');
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const uploadMetadata = {
+        name: resume.name,
+        size: resume.size,
+        contentType: resume.type,
+      };
+      const uploadResponse = await fetch('/api/internship-applications/resume-upload-url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(uploadMetadata),
+      });
+      if (!uploadResponse.ok) {
+        throw new Error('We could not prepare your resume upload.');
+      }
+      const upload = (await uploadResponse.json()) as { uploadURL: string; objectPath: string };
+      const fileResponse = await fetch(upload.uploadURL, {
+        method: 'PUT',
+        headers: { 'Content-Type': resume.type },
+        body: resume,
+      });
+      if (!fileResponse.ok) {
+        throw new Error('Your resume could not be uploaded. Please try again.');
+      }
+
+      const applicationResponse = await fetch('/api/internship-applications', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: String(formData.get('fullName') ?? '').trim(),
+          email: String(formData.get('email') ?? '').trim(),
+          phone: String(formData.get('phone') ?? '').trim(),
+          college: String(formData.get('college') ?? '').trim(),
+          degree: String(formData.get('degree') ?? ''),
+          branch: String(formData.get('branch') ?? '').trim(),
+          yearSemester: String(formData.get('yearSemester') ?? '').trim(),
+          domain: String(formData.get('domain') ?? ''),
+          duration: String(formData.get('duration') ?? ''),
+          profileLink: String(formData.get('profileLink') ?? '').trim() || null,
+          resumeObjectPath: upload.objectPath,
+          resumeName: resume.name,
+          resumeContentType: resume.type,
+          resumeSize: resume.size,
+        }),
+      });
+      if (!applicationResponse.ok) {
+        throw new Error('Your application could not be submitted. Please try again.');
+      }
+      setSubmitted(true);
+      form.reset();
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputClass = 'focus-ring w-full rounded-xl border border-[#202642]/12 bg-white/75 px-4 py-3.5 text-[13px] text-[#202642] outline-none transition-colors placeholder:text-[#202642]/35 focus:border-[#20b9c9]';
@@ -503,7 +571,10 @@ function Internships() {
               </div>
               <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#202642]/10 pt-7 sm:flex-row sm:items-center">
                 <p className="max-w-[330px] text-[11px] leading-5 text-[#202642]/45">By submitting, you confirm the information above is accurate and can be used to review your application.</p>
-                <button type="submit" className="focus-ring group inline-flex items-center gap-3 rounded-full bg-[#202642] px-6 py-4 text-[13px] font-bold text-[#fbfaf6] transition-all hover:-translate-y-0.5 hover:bg-[#30385b]" data-testid="button-submit-internship">Submit application <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
+                <div className="flex flex-col items-end gap-3">
+                  {submitError && <p role="alert" className="max-w-[280px] text-right text-[11px] font-semibold leading-5 text-[#b84b63]">{submitError}</p>}
+                  <button type="submit" disabled={submitting} className="focus-ring group inline-flex items-center gap-3 rounded-full bg-[#202642] px-6 py-4 text-[13px] font-bold text-[#fbfaf6] transition-all hover:-translate-y-0.5 hover:bg-[#30385b] disabled:cursor-wait disabled:opacity-60" data-testid="button-submit-internship">{submitting ? 'Sending application…' : 'Submit application'} {!submitting && <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}</button>
+                </div>
               </div>
             </form>
           )}

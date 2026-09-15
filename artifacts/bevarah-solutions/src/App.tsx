@@ -1,4 +1,5 @@
 import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import brandLogo from '@assets/MyLOGO_1789450386678.png';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -6,22 +7,28 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import {
   ArrowDownRight,
+  ArrowLeft,
   ArrowUpRight,
   Asterisk,
   BarChart3,
+  BriefcaseBusiness,
   Check,
   ChevronDown,
   CircleCheck,
   Compass,
   Cpu,
+  FileText,
+  GraduationCap,
+  Link2,
   Layers3,
   Mail,
+  MapPin,
   Menu,
   MoveUpRight,
   Network,
-  Orbit,
   Send,
   Sparkles,
+  UploadCloud,
   X,
   Zap,
 } from 'lucide-react';
@@ -34,10 +41,21 @@ import {
 
 const queryClient = new QueryClient();
 
+function BrandLogo({ className = '' }: { className?: string }) {
+  return (
+    <img
+      src={brandLogo}
+      alt="Bevarah Solutions Private Limited"
+      className={`object-contain ${className}`}
+    />
+  );
+}
+
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     document.title = 'Bevarah Solutions — Move from complex to clear';
@@ -54,6 +72,12 @@ function Home() {
   const navigateTo = (id: string) => {
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const navigateToInternships = () => {
+    setMenuOpen(false);
+    setLocation('/internships');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -73,15 +97,7 @@ function Home() {
             aria-label="Back to top"
             data-testid="button-logo-top"
           >
-            <span className="relative grid h-10 w-10 place-items-center overflow-hidden rounded-[13px] bg-[#202642] text-[#fbfaf6] shadow-[0_9px_20px_rgba(32,38,66,.18)]">
-              <span className="absolute -right-4 -top-5 h-12 w-12 rounded-full bg-[#ca68ed] blur-[11px]" />
-              <span className="absolute -bottom-5 -left-3 h-10 w-10 rounded-full bg-[#27c4d4] blur-[10px]" />
-              <span className="relative font-display text-xl font-bold">B</span>
-            </span>
-            <span className="hidden text-left sm:block">
-              <span className="block font-display text-[15px] font-bold leading-none tracking-[-.03em]">bevarah</span>
-              <span className="mt-1 block font-mono-app text-[8px] uppercase tracking-[.18em] text-[#202642]/55">solutions pvt. ltd.</span>
-            </span>
+            <BrandLogo className="h-[54px] w-[82px] rounded-xl bg-white/90 shadow-[0_9px_20px_rgba(32,38,66,.12)] sm:h-[58px] sm:w-[88px]" />
           </button>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
@@ -101,15 +117,23 @@ function Home() {
                 {label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={navigateToInternships}
+              className="focus-ring relative text-[13px] font-semibold text-[#202642]/65 transition-colors hover:text-[#202642] after:absolute after:-bottom-2 after:left-0 after:h-px after:w-0 after:bg-[#28bbc8] after:transition-all hover:after:w-full"
+              data-testid="button-nav-internships"
+            >
+              Internships
+            </button>
           </nav>
 
           <button
             type="button"
-            onClick={() => navigateTo('contact')}
+            onClick={navigateToInternships}
             className="focus-ring hidden items-center gap-2 rounded-full bg-[#202642] px-5 py-3 text-[12px] font-bold text-[#fbfaf6] shadow-[0_8px_18px_rgba(32,38,66,.14)] transition-all hover:-translate-y-0.5 hover:bg-[#30385b] md:flex"
             data-testid="button-nav-start"
           >
-            Start a conversation <ArrowUpRight size={14} />
+            Apply for internship <ArrowUpRight size={14} />
           </button>
           <button
             type="button"
@@ -141,6 +165,14 @@ function Home() {
                   {label}<ArrowUpRight size={17} className="text-[#20aebc]" />
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={navigateToInternships}
+                className="focus-ring flex items-center justify-between border-b border-[#202642]/10 py-4 text-left font-display text-xl font-semibold"
+                data-testid="button-mobile-nav-internships"
+              >
+                Internships <ArrowUpRight size={17} className="text-[#20aebc]" />
+              </button>
             </div>
           </div>
         )}
@@ -182,33 +214,30 @@ function Home() {
             </div>
           </div>
           <div className="relative min-h-[330px] lg:min-h-[470px]">
-            <div className="absolute right-0 top-0 h-[92%] w-[92%] overflow-hidden rounded-[2.2rem] border border-white/65 bg-[#e8e8f2]/80 shadow-[0_25px_80px_rgba(32,38,66,.14)]">
-              <div className="absolute inset-0 opacity-55" style={{ background: 'radial-gradient(circle at 65% 25%, rgba(202,104,237,.62), transparent 30%), radial-gradient(circle at 30% 78%, rgba(39,196,212,.62), transparent 32%), linear-gradient(145deg, rgba(255,255,255,.75), rgba(220,226,244,.8))' }} />
-              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(rgba(32,38,66,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(32,38,66,.16) 1px, transparent 1px)', backgroundSize: '34px 34px' }} />
-              <svg viewBox="0 0 500 520" className="absolute inset-0 h-full w-full" aria-label="Abstract Bevarah network illustration" role="img">
-                <defs>
-                  <linearGradient id="beam" x1="0" x2="1">
-                    <stop offset="0" stopColor="#7353c6" />
-                    <stop offset="1" stopColor="#25bfd0" />
-                  </linearGradient>
-                  <filter id="soft"><feGaussianBlur stdDeviation="10" /></filter>
-                </defs>
-                <path d="M80 390 C170 340 128 212 242 172 S378 110 417 45" fill="none" stroke="#fff" strokeOpacity=".72" strokeWidth="22" filter="url(#soft)" />
-                <path d="M80 390 C170 340 128 212 242 172 S378 110 417 45" fill="none" stroke="url(#beam)" strokeWidth="3" strokeDasharray="6 9" />
-                <path d="M72 158 L180 275 L315 226 L416 358" fill="none" stroke="#202642" strokeOpacity=".23" strokeWidth="1.5" />
-                <path d="M72 158 L275 76 L416 358" fill="none" stroke="#202642" strokeOpacity=".16" strokeWidth="1.5" />
-                {[[80,390],[72,158],[180,275],[242,172],[275,76],[315,226],[417,45],[416,358]].map(([cx, cy], index) => (
-                  <g key={index}><circle cx={cx} cy={cy} r="7" fill="#fbfaf6" stroke={index % 2 ? '#7154c8' : '#1aaebb'} strokeWidth="3" /><circle cx={cx} cy={cy} r="2.5" fill="#202642" /></g>
-                ))}
-              </svg>
-              <div className="absolute bottom-5 left-5 rounded-2xl border border-white/70 bg-white/55 px-4 py-3 backdrop-blur-md">
-                <span className="font-mono-app text-[9px] uppercase tracking-[.18em] text-[#202642]/55">Signal / direction</span>
-                <span className="mt-1 flex items-center gap-2 font-display text-[17px] font-semibold"><span className="h-2 w-2 rounded-full bg-[#20b9c9]" /> Clarity in motion</span>
+            <div className="relative ml-auto flex min-h-[360px] w-full max-w-[520px] flex-col overflow-hidden rounded-[2.2rem] border border-white/75 bg-white/55 p-6 shadow-[0_25px_80px_rgba(32,38,66,.14)] backdrop-blur-md sm:p-8">
+              <div className="absolute -right-20 -top-24 h-[260px] w-[260px] rounded-full bg-[#c967eb]/24 blur-[60px]" />
+              <div className="absolute -bottom-28 left-12 h-[250px] w-[250px] rounded-full bg-[#20c5d1]/20 blur-[68px]" />
+              <div className="relative flex items-center justify-between">
+                <span className="font-mono-app text-[10px] font-medium uppercase tracking-[.18em] text-[#202642]/55">A clearer route forward</span>
+                <span className="rounded-full border border-[#202642]/10 px-3 py-1 font-mono-app text-[9px] text-[#202642]/45">01—03</span>
               </div>
-            </div>
-            <div className="absolute -bottom-3 left-0 flex items-center gap-3 rounded-2xl border border-[#202642]/10 bg-[#fbfaf6]/90 px-4 py-3 shadow-[0_15px_35px_rgba(32,38,66,.1)] backdrop-blur-md sm:left-[-18px]">
-              <div className="grid h-9 w-9 place-items-center rounded-xl bg-[#202642] text-[#bff5f5]"><Orbit size={17} /></div>
-              <div><span className="block font-mono-app text-[9px] uppercase tracking-[.14em] text-[#202642]/50">Built for</span><span className="font-display text-[14px] font-semibold">the next right move</span></div>
+              <div className="relative mt-9 flex flex-1 flex-col justify-center gap-3">
+                <div className="absolute left-[17px] top-5 bottom-5 w-px bg-gradient-to-b from-[#7854cb] via-[#20b9c9] to-transparent" />
+                {[
+                  ['See', 'Make the real problem visible', 'Context before assumptions'],
+                  ['Shape', 'Choose the sharpest move', 'Focus before complexity'],
+                  ['Ship', 'Make progress tangible', 'Build, learn, improve'],
+                ].map(([label, title, copy], index) => (
+                  <div key={label} className="relative flex items-center gap-4 rounded-2xl border border-white/70 bg-white/55 p-4 shadow-[0_12px_28px_rgba(32,38,66,.06)] backdrop-blur-sm">
+                    <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border-4 border-[#fbfaf6] text-[10px] font-bold text-white shadow-sm ${index === 1 ? 'bg-[#20b9c9]' : 'bg-[#7454c8]'}`}>{index + 1}</span>
+                    <span><span className="block font-mono-app text-[9px] uppercase tracking-[.16em] text-[#20aebc]">{label}</span><span className="mt-1 block font-display text-[15px] font-semibold">{title}</span><span className="mt-1 block text-[11px] text-[#202642]/52">{copy}</span></span>
+                  </div>
+                ))}
+              </div>
+              <div className="relative mt-6 flex items-center justify-between border-t border-[#202642]/10 pt-4">
+                <span className="font-mono-app text-[9px] uppercase tracking-[.16em] text-[#202642]/45">Bevarah operating principle</span>
+                <span className="font-display text-[13px] font-semibold text-[#202642]/75">Useful momentum →</span>
+              </div>
             </div>
           </div>
         </div>
@@ -360,8 +389,131 @@ function Home() {
       <footer className="bg-[#202642] px-5 pb-8 text-[#fbfaf6] sm:px-8 lg:px-10">
         <div className="section-line mx-auto max-w-[1240px]" />
         <div className="mx-auto flex max-w-[1240px] flex-col gap-7 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#fbfaf6] font-display text-lg font-bold text-[#202642]">B</span><span className="font-display text-[15px] font-semibold">bevarah solutions</span></div>
+          <div className="flex items-center gap-3"><BrandLogo className="h-12 w-[78px] rounded-lg bg-white p-1" /><span className="font-display text-[15px] font-semibold">Bevarah Solutions</span></div>
           <div className="flex flex-wrap items-center gap-5 text-[11px] text-[#fbfaf6]/45"><button type="button" onClick={() => navigateTo('top')} className="focus-ring transition-colors hover:text-[#fbfaf6]" data-testid="button-footer-top">Back to top</button><span>© {new Date().getFullYear()} Bevarah Solutions Private Limited</span></div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+function Internships() {
+  const [submitted, setSubmitted] = useState(false);
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    document.title = 'Internship application — Bevarah Solutions';
+    const description = 'Apply for an internship with Bevarah Solutions Private Limited.';
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'description');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', description);
+  }, []);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitted(true);
+    event.currentTarget.reset();
+  };
+
+  const inputClass = 'focus-ring w-full rounded-xl border border-[#202642]/12 bg-white/75 px-4 py-3.5 text-[13px] text-[#202642] outline-none transition-colors placeholder:text-[#202642]/35 focus:border-[#20b9c9]';
+  const labelClass = 'mb-2 block text-[11px] font-semibold text-[#202642]/62';
+
+  return (
+    <main className="grain min-h-[100dvh] bg-[#fbfaf6] text-[#202642]">
+      <header className="border-b border-[#202642]/10 bg-[#fbfaf6]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-10">
+          <button type="button" onClick={() => setLocation('/')} className="focus-ring rounded-xl" aria-label="Back to Bevarah Solutions home" data-testid="button-internships-logo">
+            <BrandLogo className="h-[54px] w-[82px] rounded-xl bg-white/90 shadow-[0_9px_20px_rgba(32,38,66,.12)] sm:h-[58px] sm:w-[88px]" />
+          </button>
+          <button type="button" onClick={() => setLocation('/')} className="focus-ring inline-flex items-center gap-2 text-[12px] font-bold text-[#202642]/65 transition-colors hover:text-[#202642]" data-testid="button-internships-home">
+            <ArrowLeft size={15} /> Back to home
+          </button>
+        </div>
+      </header>
+
+      <section className="relative isolate overflow-hidden border-b border-[#202642]/10">
+        <div className="hero-grid absolute inset-0 -z-10 opacity-55" />
+        <div className="absolute -right-28 -top-28 -z-10 h-[390px] w-[390px] rounded-full bg-[#c967eb]/20 blur-[90px]" />
+        <div className="absolute bottom-[-180px] left-[22%] -z-10 h-[360px] w-[360px] rounded-full bg-[#20c5d1]/16 blur-[90px]" />
+        <div className="mx-auto max-w-[1240px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 lg:px-10 lg:pt-24">
+          <div className="max-w-[780px]">
+            <div className="reveal flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#202642] text-[#85e7e5]"><BriefcaseBusiness size={17} /></span>
+              <span className="font-mono-app text-[10px] font-medium uppercase tracking-[.2em] text-[#202642]/55">Step 1 — Internship application</span>
+            </div>
+            <h1 className="reveal reveal-delay-1 mt-7 font-display text-[clamp(3rem,7vw,6.3rem)] font-semibold leading-[.92] tracking-[-.075em]">
+              Start with a<br /><span className="gradient-text">useful beginning.</span>
+            </h1>
+            <p className="reveal reveal-delay-2 mt-7 max-w-[610px] text-[16px] leading-7 text-[#202642]/64 sm:text-[18px] sm:leading-8">
+              Tell us where you are, what you are learning, and the kind of work you want to grow into. We are looking for curious people who care about making technology useful.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:px-10 lg:py-24">
+        <aside className="lg:sticky lg:top-8 lg:self-start">
+          <span className="font-mono-app text-[10px] font-medium uppercase tracking-[.2em] text-[#19a7b6]">What to expect</span>
+          <h2 className="mt-5 max-w-[360px] font-display text-[clamp(2.4rem,4vw,4rem)] font-semibold leading-[.97] tracking-[-.06em]">Bring your<br /><span className="gradient-text">point of view.</span></h2>
+          <p className="mt-6 max-w-[350px] text-[14px] leading-7 text-[#202642]/58">This first step helps us understand your interests before we talk about a possible fit.</p>
+          <div className="mt-10 grid gap-3">
+            {[
+              { icon: GraduationCap, title: 'Learn in context', copy: 'Work alongside people solving real business and technology problems.' },
+              { icon: MapPin, title: 'Find your direction', copy: 'Explore a domain where your curiosity can become practical skill.' },
+              { icon: FileText, title: 'Keep it specific', copy: 'A thoughtful application is more useful than a perfect one.' },
+            ].map(({ icon: Icon, title, copy }) => (
+              <div key={title} className="flex gap-3 rounded-2xl border border-[#202642]/10 bg-white/55 p-4">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#e7f5f4] text-[#159eaa]"><Icon size={17} /></div>
+                <div><h3 className="font-display text-[15px] font-semibold">{title}</h3><p className="mt-1 text-[12px] leading-5 text-[#202642]/55">{copy}</p></div>
+              </div>
+            ))}
+          </div>
+        </aside>
+
+        <div className="rounded-[1.8rem] border border-[#202642]/10 bg-white/60 p-5 shadow-[0_20px_60px_rgba(32,38,66,.07)] sm:p-8 lg:p-10">
+          {submitted ? (
+            <div className="flex min-h-[620px] flex-col items-center justify-center text-center">
+              <div className="grid h-16 w-16 place-items-center rounded-full bg-[#e7f5f4] text-[#159eaa]"><CircleCheck size={32} /></div>
+              <h2 className="mt-7 font-display text-3xl font-semibold tracking-[-.04em]">Application received.</h2>
+              <p className="mt-4 max-w-[380px] text-[14px] leading-7 text-[#202642]/58">Thanks for sharing your details. The Bevarah team can now review your interests and reach out about the next step.</p>
+              <button type="button" onClick={() => setSubmitted(false)} className="focus-ring mt-8 rounded-full border border-[#202642]/15 px-5 py-3 text-[12px] font-bold transition-colors hover:bg-[#202642] hover:text-white" data-testid="button-internships-another">Submit another application</button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} aria-label="Internship application form">
+              <div className="flex items-start justify-between gap-5 border-b border-[#202642]/10 pb-7">
+                <div><span className="font-mono-app text-[10px] uppercase tracking-[.16em] text-[#19a7b6]">Your details</span><h2 className="mt-3 font-display text-2xl font-semibold tracking-[-.04em]">Internship application</h2></div>
+                <UploadCloud size={21} className="text-[#7454c8]" />
+              </div>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                <label><span className={labelClass}>Full name *</span><input required name="fullName" type="text" placeholder="Your full name" className={inputClass} data-testid="input-internship-full-name" /></label>
+                <label><span className={labelClass}>Email *</span><input required name="email" type="email" placeholder="you@example.com" className={inputClass} data-testid="input-internship-email" /></label>
+                <label><span className={labelClass}>Phone *</span><input required name="phone" type="tel" placeholder="+91 00000 00000" className={inputClass} data-testid="input-internship-phone" /></label>
+                <label><span className={labelClass}>College *</span><input required name="college" type="text" placeholder="College or university" className={inputClass} data-testid="input-internship-college" /></label>
+                <label><span className={labelClass}>Degree *</span><select required name="degree" defaultValue="" className={inputClass} data-testid="select-internship-degree"><option value="" disabled>Select your degree</option><option>B.Tech / B.E.</option><option>M.Tech / M.E.</option><option>BCA / MCA</option><option>BBA / MBA</option><option>B.Sc / M.Sc.</option><option>Other</option></select></label>
+                <label><span className={labelClass}>Branch *</span><input required name="branch" type="text" placeholder="Computer Science, ECE..." className={inputClass} data-testid="input-internship-branch" /></label>
+                <label><span className={labelClass}>Year / semester *</span><input required name="yearSemester" type="text" placeholder="3rd year / 6th semester" className={inputClass} data-testid="input-internship-year" /></label>
+                <label><span className={labelClass}>Internship domain *</span><select required name="domain" defaultValue="" className={inputClass} data-testid="select-internship-domain"><option value="" disabled>Choose a domain</option><option>Web development</option><option>Mobile app development</option><option>UI / UX design</option><option>Data and AI</option><option>Digital marketing</option><option>Business operations</option><option>Other</option></select></label>
+                <label><span className={labelClass}>Preferred duration *</span><select required name="duration" defaultValue="" className={inputClass} data-testid="select-internship-duration"><option value="" disabled>Select duration</option><option>1 month</option><option>2 months</option><option>3 months</option><option>6 months</option><option>Flexible</option></select></label>
+                <label><span className={labelClass}>Resume *</span><span className="flex items-center gap-3 rounded-xl border border-dashed border-[#202642]/20 bg-[#fbfaf6] px-4 py-3.5 text-[12px] text-[#202642]/50"><UploadCloud size={16} className="text-[#19a7b6]" /><input required name="resume" type="file" accept=".pdf,.doc,.docx" className="min-w-0 flex-1 text-[11px] file:mr-3 file:rounded-full file:border-0 file:bg-[#202642] file:px-3 file:py-2 file:text-[11px] file:font-bold file:text-white" data-testid="input-internship-resume" /></span></label>
+                <label><span className={labelClass}>GitHub / LinkedIn</span><span className="relative block"><Link2 size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#202642]/35" /><input name="profileLink" type="url" placeholder="https://..." className={`${inputClass} pl-10`} data-testid="input-internship-profile" /></span></label>
+              </div>
+              <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[#202642]/10 pt-7 sm:flex-row sm:items-center">
+                <p className="max-w-[330px] text-[11px] leading-5 text-[#202642]/45">By submitting, you confirm the information above is accurate and can be used to review your application.</p>
+                <button type="submit" className="focus-ring group inline-flex items-center gap-3 rounded-full bg-[#202642] px-6 py-4 text-[13px] font-bold text-[#fbfaf6] transition-all hover:-translate-y-0.5 hover:bg-[#30385b]" data-testid="button-submit-internship">Submit application <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
+              </div>
+            </form>
+          )}
+        </div>
+      </section>
+
+      <footer className="border-t border-[#202642]/10 bg-[#202642] px-5 py-8 text-[#fbfaf6] sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3"><BrandLogo className="h-12 w-[78px] rounded-lg bg-white p-1" /><span className="font-display text-[15px] font-semibold">Bevarah Solutions</span></div>
+          <span className="text-[11px] text-[#fbfaf6]/45">© {new Date().getFullYear()} Bevarah Solutions Private Limited</span>
         </div>
       </footer>
     </main>
@@ -375,6 +527,7 @@ function Router() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/internships" component={Internships} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

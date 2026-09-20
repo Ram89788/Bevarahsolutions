@@ -18,3 +18,7 @@
 //   export type Post = typeof postsTable.$inferSelect;
 
 export * from "./internshipApplications";
+export * from "./certificates";
+export * from "./uploadedDocuments";
+export * from "./contactInquiries";
+export * from "./clientInquiries";

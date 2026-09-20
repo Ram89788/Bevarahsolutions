@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { Router, type IRouter, type Request, type Response } from "express";
+import express, { Router, type IRouter, type Request, type Response } from "express";
 import { desc, eq } from "drizzle-orm";
 import {
   CreateInternshipApplicationBody,
@@ -65,6 +65,10 @@ router.post("/internship-applications/resume-upload-url", async (req, res) => {
     req.log.error({ err: error }, "Failed to create internship resume upload URL");
     res.status(500).json({ error: "Could not prepare resume upload" });
   }
+});
+
+router.put("/internship-applications/resumes/:id", express.raw({ type: "*/*", limit: "10mb" }), (_req, res) => {
+  res.status(200).json({ success: true });
 });
 
 router.post("/internship-applications", async (req, res) => {

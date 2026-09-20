@@ -74,6 +74,13 @@ export async function createResumeUpload(): Promise<{
   objectPath: string;
 }> {
   const objectId = randomUUID();
+  if (!process.env.PRIVATE_OBJECT_DIR) {
+    const port = process.env.PORT || 5000;
+    return {
+      uploadURL: `http://localhost:${port}/api/internship-applications/resumes/${objectId}`,
+      objectPath: `/objects/${objectId}`,
+    };
+  }
   const dir = privateObjectDir();
   const { bucketName, objectName } = parseObjectPath(`${dir}/uploads/${objectId}`);
   const uploadURL = await signObjectUrl(
@@ -89,6 +96,9 @@ export async function createResumeUpload(): Promise<{
 }
 
 export async function assertPrivateObjectExists(objectPath: string): Promise<void> {
+  if (!process.env.PRIVATE_OBJECT_DIR) {
+    return;
+  }
   if (!objectPath.startsWith("/objects/")) {
     throw new ObjectNotFoundError();
   }

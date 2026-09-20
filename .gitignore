@@ -47,3 +47,10 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Environment files (sensitive credentials)
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example

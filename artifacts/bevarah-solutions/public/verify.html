@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a certificate | Bevarah Solutions</title>
+<meta name="description" content="Check a certificate or offer letter issued by Bevarah Solutions.">
+<link rel="canonical" href="https://www.bevarahsolutions.com/verify">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:title" content="Verify a certificate | Bevarah Solutions">
+<meta property="og:description" content="Check a certificate or offer letter issued by Bevarah Solutions.">
+<meta property="og:image" content="https://www.bevarahsolutions.com/og-image.png">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-row">
+  <a class="logo" href="/" data-logo><img src="/img/logo.png" alt="Bevarah Solutions" width="720" height="467"></a>
+  <nav aria-label="Main">
+    <a href="/#product">Product</a>
+    <a href="/#roadmap">Roadmap</a>
+    <a href="/#company">Company</a>
+    <a href="/programs">Internships and workshops</a>
+    <a href="/verify">Verify</a>
+    <a class="btn primary" href="/#contact">Request a demo</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="ground" style="min-height:70vh"><div class="wrap band stack">
+  <h1>Verify a certificate</h1>
+  <p class="lead">Enter the ID printed beside the QR code on a Bevarah certificate or offer letter.</p>
+  <form id="verify-form" class="verify-box">
+    <label>Certificate ID<input id="code" name="id" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="BS-INT-2026-XXXXXXXX"></label>
+    <button class="btn primary" type="submit">Verify</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <section id="ai-check" hidden>
+    <h2>Check the whole document</h2>
+    <p class="lead">Upload a photo or PDF. AI reads it, and we compare each detail with our record. This helps you spot a certificate that has been edited.</p>
+    <form id="ai-form" class="verify-box">
+      <label>Photo or PDF<input id="ai-file" type="file" accept="image/png,image/jpeg,image/webp,.pdf" required></label>
+      <button class="btn primary" type="submit">Check document</button>
+    </form>
+    <p id="ai-status" class="status" role="status"></p>
+    <p style="font-size:15px;color:var(--mute)">We send the picture to our AI provider to read it. We do not keep it. See our <a href="/privacy">privacy page</a>.</p>
+    <div id="ai-result" aria-live="polite" style="margin-top:16px"></div>
+  </section>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div>
+    <strong>Bevarah Solutions Private Limited</strong>
+    <div data-company-row hidden>CIN: <span data-company="cin"></span></div>
+    <div>Udyam: UDYAM-AP-09-0074724</div>
+    <div data-company-row hidden>Registered office: <span data-company="address"></span></div>
+    <div data-company-row hidden>Phone: <span data-company="phone"></span></div>
+    <div data-company-row hidden>Contact: <span data-company="contact_person"></span></div>
+    <div><a href="mailto:hello@bevarahsolutions.com">hello@bevarahsolutions.com</a></div>
+    <p style="margin-top:16px">© 2026 Bevarah Solutions Private Limited</p>
+  </div>
+  <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+</div></footer>
+<script src="/js/config.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/verify.js"></script>
+<script src="/js/ai-check.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Bevarah Solutions</title>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+<header class="top"><div class="wrap top-row">
+  <a class="logo" href="/"><img src="/img/logo.png" alt="Bevarah Solutions" width="720" height="467"></a>
+  <nav id="tabs" aria-label="Admin" hidden>
+    <button type="button" data-tab="create" aria-current="page">Create</button>
+    <button type="button" data-tab="records">Records</button>
+    <button type="button" data-tab="enquiries">Enquiries</button>
+    <button type="button" data-tab="settings">Settings</button>
+    <button type="button" id="signout">Sign out</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p id="notice" class="notice" role="alert" hidden></p>
+
+  <section id="login" class="narrow" hidden>
+    <h1>Admin sign in</h1>
+    <form id="login-form" class="form">
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="create" hidden>
+    <h1>Create documents</h1>
+    <form id="create-form" class="form">
+      <fieldset class="types">
+        <legend>What are you creating?</legend>
+        <label><input type="radio" name="doc_type" value="internship_certificate" checked><span>Internship certificate</span></label>
+        <label><input type="radio" name="doc_type" value="workshop_certificate"><span>Workshop certificate</span></label>
+        <label><input type="radio" name="doc_type" value="offer_letter"><span>Offer letter</span></label>
+      </fieldset>
+
+      <label>Names, one per line
+        <textarea name="people" rows="6" required placeholder="Asha Rao&#10;Kiran Kumar, kiran@example.com, ABC College, A"></textarea>
+        <small>Up to 200 people. You can add email, college and grade after the name, separated by commas.</small>
+      </label>
+
+      <div class="grid">
+        <label><span id="program-label">Internship</span><input name="program" list="programs" maxlength="120" required></label>
+        <datalist id="programs"><option>Java Development</option><option>Python Development</option><option>Data Science</option><option>Full Stack Development</option><option>AWS &amp; Cloud Systems</option><option>DevOps Automation</option></datalist>
+        <label>Mode<select name="mode"><option>Online</option><option>Offline</option><option>Hybrid</option></select></label>
+        <label>Start date<input name="start_date" type="date" required></label>
+        <label>End date<input name="end_date" type="date" required></label>
+        <label data-for="internship_certificate workshop_certificate">Total hours (optional)<input name="hours" type="number" min="0.5" max="9999" step="0.5"></label>
+        <label data-for="workshop_certificate">Certificate says<select name="award"><option value="completion">Completion</option><option value="participation">Participation</option></select></label>
+        <label data-for="offer_letter">Stipend<input name="stipend" maxlength="120" placeholder="Unpaid"></label>
+        <label data-for="offer_letter">Fee the student pays<input name="fee" maxlength="120" placeholder="None"></label>
+      </div>
+      <label id="dupes" class="check" hidden><input type="checkbox" name="allow_duplicates"><span>These are different people, or I need a second copy. Create anyway.</span></label>
+      <button class="btn primary" type="submit">Save and create PDFs</button>
+      <p class="status" role="status"></p>
+    </form>
+    <div id="created" hidden></div>
+  </section>
+
+  <section id="records" hidden>
+    <h1>Records</h1>
+    <form id="search-form" class="toolbar">
+      <label>Search<input name="search" type="search" placeholder="Name, ID, program or email"></label>
+      <label>Type<select name="type"><option value="">All</option><option value="internship_certificate">Internship certificates</option><option value="workshop_certificate">Workshop certificates</option><option value="offer_letter">Offer letters</option></select></label>
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <p id="records-count" role="status"></p>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Document</th><th>Program</th><th>ID</th><th>Issued</th><th>Status</th><th>Actions</th></tr></thead><tbody id="records-body"></tbody></table></div>
+    <button id="more" class="btn" type="button" hidden>Show more</button>
+  </section>
+
+  <section id="enquiries" hidden>
+    <h1>Enquiries</h1>
+    <div id="enquiry-list" class="cards"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h1>Settings</h1>
+    <form id="settings-form" class="form">
+      <h2>Printed on documents</h2>
+      <div class="grid">
+        <label>Signatory name<input name="signatory_name" maxlength="80" required></label>
+        <label>Signatory title<input name="signatory_title" maxlength="80" placeholder="Director" required></label>
+        <label>Different logo (optional, PNG or JPG)<input name="logo" type="file" accept="image/png,image/jpeg"><img data-preview="logo" alt="Current logo" hidden></label>
+        <label>Signature (PNG or JPG)<input name="signature" type="file" accept="image/png,image/jpeg"><img data-preview="signature" alt="Current signature" hidden><small>Sign in dark ink on plain white paper, take a photo and crop close to the signature. The paper background is removed for you.</small></label>
+      </div>
+      <h2>Company details, shown on the website</h2>
+      <div class="grid">
+        <label>CIN<input name="cin" maxlength="30"></label>
+        <label>Founded<input name="founded" maxlength="40" placeholder="August 2026"></label>
+        <label>Phone<input name="phone" maxlength="30"></label>
+        <label>Contact person<input name="contact_person" maxlength="80"></label>
+      </div>
+      <label>Registered address<textarea name="address" rows="3" maxlength="300"></textarea></label>
+      <h2>Founder, shown on the home page</h2>
+      <div class="grid">
+        <label>Name<input name="founder_name" maxlength="80"></label>
+        <label>Role<input name="founder_role" maxlength="80"></label>
+      </div>
+      <label>About the founder<textarea name="founder_bio" rows="3" maxlength="500"></textarea></label>
+      <label>Photo<input name="founder_photo" type="file" accept="image/png,image/jpeg"><img data-preview="founder_photo" alt="Current founder photo" hidden></label>
+      <button class="btn primary" type="submit">Save settings</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<script src="/js/config.js"></script>
+<script src="/vendor/supabase.js"></script>
+<script src="/vendor/jspdf.js"></script>
+<script src="/vendor/qrcode.js"></script>
+<script src="/vendor/fflate.js"></script>
+<script src="/js/pdf.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

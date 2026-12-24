@@ -13,43 +13,50 @@
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-row">
   <a class="logo" href="/" data-logo><img src="/img/logo.png" alt="Bevarah Solutions" width="720" height="467"></a>
-  <nav aria-label="Main">
-    <a href="/#product">Product</a>
-    <a href="/#roadmap">Roadmap</a>
-    <a href="/#company">Company</a>
-    <a href="/programs">Internships and workshops</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav aria-label="Main" id="nav">
+    <a href="/lms">Platform</a>
+    <a href="/ai">AI</a>
+    <a href="/technology">Technology</a>
+    <a href="/internships">Internships</a>
+    <a href="/about">About</a>
     <a href="/verify">Verify</a>
-    <a class="btn primary" href="/#contact">Request a demo</a>
+    <a class="btn primary" href="/contact">Contact us</a>
   </nav>
 </div></header>
-<main>
+<main id="main">
 
 <div class="wrap band legal">
 <h1>Privacy</h1><p>This page explains what Bevarah Solutions Private Limited collects through this website and why.</p>
 <h2>What we collect</h2><ul><li>Applications and messages: your name, email, phone, college, studies, chosen program, resume and message.</li><li>Certificates and offer letters: your name, program, dates, and details such as college, grade or stipend where they apply.</li></ul>
 <h2>How we use it</h2><p>We use it to reply to you, run our programs, issue documents and confirm that a document is genuine. We do not sell it.</p>
 <h2>What others can see</h2><p>Anyone who has your certificate ID can see your name, the document type, program, dates, mode, hours, grade and whether it is valid. Your email, phone, college, fee and stipend are not shown on the verify page.</p>
+<h2>AI study plan, interview practice and chat</h2><p>What you type is sent to our AI provider to create the answer. We do not store it. Please do not enter personal details.</p>
 <h2>AI document check</h2><p>If you upload a certificate to be checked, we send the picture to our AI provider, which reads the text. We do not save the picture. To limit use, we keep a daily count under a scrambled code made from your internet address, for up to about a week. Only upload documents you are allowed to share.</p>
 <h2>Where it is stored</h2><p>Records are stored with Supabase, our database provider. This website is hosted by Vercel.</p>
 <h2>Your choices</h2><p>To see, correct or delete your information, or to withdraw your consent, email <a href="mailto:hello@bevarahsolutions.com">hello@bevarahsolutions.com</a>. If we remove a certificate record, that certificate can no longer be verified.</p>
 </div>
 </main>
 <footer><div class="wrap">
-  <div>
+  <div class="about">
     <strong>Bevarah Solutions Private Limited</strong>
     <div data-company-row hidden>CIN: <span data-company="cin"></span></div>
     <div>Udyam: UDYAM-AP-09-0074724</div>
     <div data-company-row hidden>Registered office: <span data-company="address"></span></div>
-    <div data-company-row hidden>Phone: <span data-company="phone"></span></div>
+    <div data-company-row hidden>Phone: <a data-tel><span data-company="phone"></span></a></div>
     <div data-company-row hidden>Contact: <span data-company="contact_person"></span></div>
     <div><a href="mailto:hello@bevarahsolutions.com">hello@bevarahsolutions.com</a></div>
-    <p style="margin-top:16px">© 2026 Bevarah Solutions Private Limited</p>
   </div>
-  <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  <nav aria-label="Products"><b>Products</b><a href="/lms">Bevarah LMS</a><a href="/ai">AI study plan and interviews</a><a href="/verify">Verify a certificate</a></nav>
+  <nav aria-label="Company"><b>Company</b><a href="/about">About</a><a href="/technology">Technology</a><a href="/internships">Internships and workshops</a><a href="/contact">Contact</a></nav>
+  <nav aria-label="Legal"><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  <p class="copy">© 2026 Bevarah Solutions Private Limited</p>
 </div></footer>
 <script src="/js/config.js"></script>
 <script src="/js/site.js"></script>
+<script src="/js/chat.js"></script>
 </body>
 </html>

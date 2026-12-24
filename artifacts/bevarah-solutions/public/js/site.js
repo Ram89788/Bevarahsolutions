@@ -19,6 +19,16 @@
   // Only accept pictures we stored ourselves.
   const isImage = (v) => typeof v === 'string' && /^data:image\/(png|jpeg);base64,/.test(v);
 
+  const menu = document.querySelector('.menu');
+  if (menu) {
+    const nav = document.getElementById('nav');
+    menu.hidden = false; nav.classList.add('can-fold');
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') !== 'true';
+      menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open);
+    });
+  }
+
   // Fill in company details. Anything not entered in the admin panel stays hidden.
   rpc('company_info').then((info) => {
     document.querySelectorAll('[data-company]').forEach((el) => {
@@ -28,6 +38,12 @@
       const row = el.closest('[data-company-row]');
       if (row) row.hidden = false;
     });
+    const digits = (info.phone || '').replace(/\D/g, '').replace(/^0+/, '');
+    const full = digits.length === 10 ? '91' + digits : digits;
+    if (full.length >= 11) {
+      document.querySelectorAll('[data-tel]').forEach((a) => { a.href = 'tel:+' + full; a.hidden = false; });
+      document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = 'https://wa.me/' + full; a.hidden = false; });
+    }
     if (isImage(info.logo)) {
       document.querySelectorAll('[data-logo]').forEach((el) => {
         const img = new Image();
@@ -73,9 +89,9 @@
           .filter((x) => x[1]).map((x) => x[0] + ': ' + x[1]);
         const message = [...extra, data.message].filter(Boolean).join('\n');
         await rpc('submit_enquiry', {
-          p_kind: data.program === 'Workshop' ? 'workshop' : form.dataset.enquiry, p_name: data.name, p_email: data.email,
+          p_kind: { Workshop: 'workshop', Internship: 'internship' }[data.topic || data.program] || form.dataset.enquiry, p_name: data.name, p_email: data.email,
           p_phone: data.phone || null, p_college: data.college || null,
-          p_program: data.program || null, p_message: message || null, p_resume: resume
+          p_program: data.program || data.topic || null, p_message: message || null, p_resume: resume
         });
         form.reset();
         status.classList.add('ok');

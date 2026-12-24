@@ -5,9 +5,9 @@
   "outputDirectory": "public",
   "redirects": [
     {
-      "source": "/internships",
-      "destination": "/programs",
-      "permanent": true
+      "source": "/programs",
+      "destination": "/internships",
+      "permanent": false
     }
   ],
   "cleanUrls": true,

@@ -13,18 +13,21 @@
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-row">
   <a class="logo" href="/" data-logo><img src="/img/logo.png" alt="Bevarah Solutions" width="720" height="467"></a>
-  <nav aria-label="Main">
-    <a href="/#product">Product</a>
-    <a href="/#roadmap">Roadmap</a>
-    <a href="/#company">Company</a>
-    <a href="/programs">Internships and workshops</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+  <nav aria-label="Main" id="nav">
+    <a href="/lms">Platform</a>
+    <a href="/ai">AI</a>
+    <a href="/technology">Technology</a>
+    <a href="/internships">Internships</a>
+    <a href="/about">About</a>
     <a href="/verify">Verify</a>
-    <a class="btn primary" href="/#contact">Request a demo</a>
+    <a class="btn primary" href="/contact">Contact us</a>
   </nav>
 </div></header>
-<main>
+<main id="main">
 
 <section class="ground" style="min-height:70vh"><div class="wrap band stack">
   <h1>Verify a certificate</h1>
@@ -48,20 +51,23 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div>
+  <div class="about">
     <strong>Bevarah Solutions Private Limited</strong>
     <div data-company-row hidden>CIN: <span data-company="cin"></span></div>
     <div>Udyam: UDYAM-AP-09-0074724</div>
     <div data-company-row hidden>Registered office: <span data-company="address"></span></div>
-    <div data-company-row hidden>Phone: <span data-company="phone"></span></div>
+    <div data-company-row hidden>Phone: <a data-tel><span data-company="phone"></span></a></div>
     <div data-company-row hidden>Contact: <span data-company="contact_person"></span></div>
     <div><a href="mailto:hello@bevarahsolutions.com">hello@bevarahsolutions.com</a></div>
-    <p style="margin-top:16px">© 2026 Bevarah Solutions Private Limited</p>
   </div>
-  <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  <nav aria-label="Products"><b>Products</b><a href="/lms">Bevarah LMS</a><a href="/ai">AI study plan and interviews</a><a href="/verify">Verify a certificate</a></nav>
+  <nav aria-label="Company"><b>Company</b><a href="/about">About</a><a href="/technology">Technology</a><a href="/internships">Internships and workshops</a><a href="/contact">Contact</a></nav>
+  <nav aria-label="Legal"><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
+  <p class="copy">© 2026 Bevarah Solutions Private Limited</p>
 </div></footer>
 <script src="/js/config.js"></script>
 <script src="/js/site.js"></script>
+<script src="/js/chat.js"></script>
 <script src="/js/verify.js"></script>
 <script src="/js/ai-check.js"></script>
 </body>

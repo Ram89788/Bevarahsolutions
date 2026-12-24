@@ -25,6 +25,7 @@ create table if not exists public.documents (
   imported boolean not null default false,  -- copied from the old website
   hours numeric(6,1) check (hours > 0),
   grade text check (char_length(grade) <= 40),
+  project text check (char_length(project) <= 160),
   stipend text check (char_length(stipend) <= 120),
   fee text check (char_length(fee) <= 120),
   issue_date date not null,
@@ -35,6 +36,7 @@ create table if not exists public.documents (
   check (end_date >= start_date),
   check (imported or (mode is not null and start_date is not null and end_date is not null))
 );
+alter table public.documents add column if not exists project text check (char_length(project) <= 160);
 create index if not exists documents_created_idx on public.documents (created_at desc);
 
 create table if not exists public.enquiries (
@@ -105,7 +107,7 @@ language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'code', d.code, 'doc_type', d.doc_type, 'award', d.award, 'person_name', d.person_name,
     'program', d.program, 'mode', d.mode, 'start_date', d.start_date, 'end_date', d.end_date,
-    'hours', d.hours, 'duration', d.duration, 'grade', d.grade, 'issue_date', d.issue_date, 'revoked', d.revoked_at is not null)
+    'hours', d.hours, 'duration', d.duration, 'grade', d.grade, 'project', d.project, 'issue_date', d.issue_date, 'revoked', d.revoked_at is not null)
   from public.documents d
   where d.code = upper(btrim(p_code));
 $$;
@@ -172,13 +174,14 @@ begin
   end if;
   for person in select value from jsonb_array_elements(p_people) loop
     insert into public.documents (code, doc_type, award, person_name, email, college, program, mode,
-      start_date, end_date, hours, grade, stipend, fee, issue_date, created_by)
+      start_date, end_date, hours, grade, project, stipend, fee, issue_date, created_by)
     values (
       public.new_document_code(v_type, extract(year from v_today)::int), v_type,
       coalesce(nullif(p_doc->>'award',''), 'completion'),
       btrim(person->>'name'), nullif(btrim(person->>'email'),''), nullif(btrim(person->>'college'),''),
       v_program, p_doc->>'mode', v_start, v_end, nullif(p_doc->>'hours','')::numeric,
-      nullif(btrim(person->>'grade'),''), nullif(btrim(p_doc->>'stipend'),''), nullif(btrim(p_doc->>'fee'),''),
+      nullif(btrim(person->>'grade'),''),
+      coalesce(nullif(btrim(person->>'project'),''), nullif(btrim(p_doc->>'project'),'')), nullif(btrim(p_doc->>'stipend'),''), nullif(btrim(p_doc->>'fee'),''),
       v_today, auth.uid())
     returning * into row_out;
     result := result || jsonb_build_array(to_jsonb(row_out));

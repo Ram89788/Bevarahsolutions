@@ -3,7 +3,7 @@
 A website and admin panel with Supabase as its database, hosted on Vercel. There is no build step.
 
 - `artifacts/bevarah-solutions/public`: the website and admin panel
-- `artifacts/bevarah-solutions/api/check.mjs`: the AI document check
+- `artifacts/bevarah-solutions/api`: the AI features
 - `database/1-schema.sql`: creates the new tables and rules
 
 ## Going live
@@ -16,9 +16,9 @@ A website and admin panel with Supabase as its database, hosted on Vercel. There
 
 Certificates from the old website are not in this database. Add them again if people still need to verify them, with their original IDs.
 
-## Turning on the AI document check
+## Turning on the AI features
 
-It stays hidden until these are set in Vercel > Settings > Environment Variables. Redeploy after changing them. Enter keys only there, never in this repository.
+This switches on the study plan and interview practice (`/ai`) and the certificate document check (`/verify`). They stay hidden until these are set in Vercel > Settings > Environment Variables. Redeploy after changing them. Enter keys only there, never in this repository.
 
 | Name | Google | Azure | AWS |
 |---|---|---|---|
@@ -28,7 +28,7 @@ It stays hidden until these are set in Vercel > Settings > Environment Variables
 | `AI_ENDPOINT` | | `https://your-resource.openai.azure.com` | |
 | `AI_REGION` | | | such as `us-east-1` |
 
-Also set `SUPABASE_URL` and `SUPABASE_KEY` to the two values in `public/js/config.js`. `AI_DAILY_LIMIT` is optional (default 100 checks a day for the whole site; each visitor gets 10).
+`AI_DAILY_LIMIT` is optional (default 100 AI requests a day for the whole site; each visitor gets 10).
 
 Set a spending alert with the provider first. To move to another provider, change these values and redeploy.
 

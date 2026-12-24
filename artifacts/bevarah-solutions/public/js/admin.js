@@ -87,13 +87,13 @@
 
   function readPeople(raw) {
     const people = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((line) => {
-      const [name, email, college, grade] = line.split(/[,\t]/).map((p) => p.trim().replace(/\s+/g, ' '));
-      return { name, email: email || '', college: college || '', grade: grade || '' };
+      const [name, email, college, grade, project] = line.split(/[,\t]/).map((p) => p.trim().replace(/\s+/g, ' '));
+      return { name, email: email || '', college: college || '', grade: grade || '', project: project || '' };
     });
     for (const p of people) {
       if (p.name.length < 2 || p.name.length > 100) throw new Error('Check this name: "' + p.name + '"');
       if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) throw new Error('Check the email for ' + p.name + ': "' + p.email + '". Leave it blank with two commas if you have none.');
-      checkLetters(p.name + p.college + p.grade);
+      checkLetters(p.name + p.college + p.grade + p.project);
     }
     if (!people.length || people.length > 200) throw new Error('Enter between 1 and 200 names.');
     return people;
@@ -112,14 +112,14 @@
     let people;
     try {
       people = readPeople(f.people);
-      checkLetters(f.program + (f.stipend || '') + (f.fee || ''));
+      checkLetters(f.program + (f.project || '') + (f.stipend || '') + (f.fee || ''));
       if (f.end_date < f.start_date) throw new Error('The end date is before the start date.');
     } catch (e) { status(create, e.message, 'bad'); return; }
     const offer = f.doc_type === 'offer_letter', workshop = f.doc_type === 'workshop_certificate';
     const shared = {
       doc_type: f.doc_type, program: f.program, mode: f.mode, start_date: f.start_date, end_date: f.end_date,
       hours: offer ? '' : f.hours, award: workshop ? f.award : 'completion',
-      stipend: offer ? (f.stipend || 'Unpaid') : '', fee: offer ? (f.fee || 'None') : '',
+      project: workshop ? '' : f.project, stipend: offer ? f.stipend : '', fee: offer ? f.fee : '',
       allow_duplicates: !$('#dupes').hidden && create.elements.allow_duplicates.checked
     };
     button.disabled = true;
@@ -225,7 +225,7 @@
         actions.prepend(cv);
       }
       const contact = el('p', {}, el('a', { href: 'mailto:' + encodeURIComponent(q.email).replace('%40', '@'), textContent: q.email }), q.phone ? '  ' + q.phone : '');
-      const label = { internship: 'Internship', workshop: 'Workshop', demo: 'Demo request' }[q.kind];
+      const label = { internship: 'Internship', workshop: 'Workshop', demo: 'Message' }[q.kind];
       return el('article', { className: q.done ? 'card done' : 'card' }, el('h2', { textContent: q.name }),
         el('p', { className: 'meta', textContent: [label, q.program, q.college, day(q.created_at)].filter(Boolean).join(' · ') }),
         contact, el('p', { className: 'message', textContent: q.message || '' }), actions);

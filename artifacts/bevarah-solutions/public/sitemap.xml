@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.bevarahsolutions.com/</loc></url>
-  <url><loc>https://www.bevarahsolutions.com/programs</loc></url>
+  <url><loc>https://www.bevarahsolutions.com/lms</loc></url>
+  <url><loc>https://www.bevarahsolutions.com/ai</loc></url>
+  <url><loc>https://www.bevarahsolutions.com/technology</loc></url>
+  <url><loc>https://www.bevarahsolutions.com/internships</loc></url>
+  <url><loc>https://www.bevarahsolutions.com/about</loc></url>
+  <url><loc>https://www.bevarahsolutions.com/contact</loc></url>
   <url><loc>https://www.bevarahsolutions.com/verify</loc></url>
   <url><loc>https://www.bevarahsolutions.com/privacy</loc></url>
   <url><loc>https://www.bevarahsolutions.com/terms</loc></url>

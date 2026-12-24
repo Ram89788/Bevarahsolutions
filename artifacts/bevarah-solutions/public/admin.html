@@ -44,8 +44,8 @@
       </fieldset>
 
       <label>Names, one per line
-        <textarea name="people" rows="6" required placeholder="Asha Rao&#10;Kiran Kumar, kiran@example.com, ABC College, A"></textarea>
-        <small>Up to 200 people. You can add email, college and grade after the name, separated by commas.</small>
+        <textarea name="people" rows="6" required placeholder="Asha Rao&#10;Kiran Kumar, kiran@example.com, ABC College, A, Sales Data Analysis"></textarea>
+        <small>Up to 200 people. You can add email, college, grade and project after the name, separated by commas.</small>
       </label>
 
       <div class="grid">
@@ -56,8 +56,9 @@
         <label>End date<input name="end_date" type="date" required></label>
         <label data-for="internship_certificate workshop_certificate">Total hours (optional)<input name="hours" type="number" min="0.5" max="9999" step="0.5"></label>
         <label data-for="workshop_certificate">Certificate says<select name="award"><option value="completion">Completion</option><option value="participation">Participation</option></select></label>
-        <label data-for="offer_letter">Stipend<input name="stipend" maxlength="120" placeholder="Unpaid"></label>
-        <label data-for="offer_letter">Fee the student pays<input name="fee" maxlength="120" placeholder="None"></label>
+        <label data-for="internship_certificate offer_letter">Project title (optional)<input name="project" maxlength="160"><small>Used for everyone who has no project of their own</small></label>
+        <label data-for="offer_letter">Stipend (optional)<input name="stipend" maxlength="120"></label>
+        <label data-for="offer_letter">Fee the student pays (optional)<input name="fee" maxlength="120"></label>
       </div>
       <label id="dupes" class="check" hidden><input type="checkbox" name="allow_duplicates"><span>These are different people, or I need a second copy. Create anyway.</span></label>
       <button class="btn primary" type="submit">Save and create PDFs</button>

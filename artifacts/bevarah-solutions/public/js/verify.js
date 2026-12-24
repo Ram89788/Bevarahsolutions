@@ -45,7 +45,7 @@
         ['Name', d.person_name], ['Document', TYPES[d.doc_type]],
         ['Awarded for', d.doc_type === 'workshop_certificate' ? (d.award === 'participation' ? 'Participation' : 'Completion') : ''],
         ['Program', d.program], ['Dates', d.start_date ? date(d.start_date) + ' to ' + date(d.end_date) : ''], ['Duration', d.duration],
-        ['Hours', d.hours ? String(Number(d.hours)) : ''], ['Mode', d.mode], ['Grade', d.grade],
+        ['Hours', d.hours ? String(Number(d.hours)) : ''], ['Mode', d.mode], ['Grade', d.grade], ['Project', d.project],
         ['Issued on', date(d.issue_date)], ['ID', d.code]
       ];
       if (d.revoked) {

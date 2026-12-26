@@ -2,6 +2,10 @@
 // that compares what was read with the issuer's record. The picture is never stored here.
 import { allowed, ask, ready, reply, rpc } from './_ai.mjs';
 
+// Certificates hold personal details, so this stays off until AI_DOCUMENTS is set to "on".
+// Turn it on only with a paid AI plan that does not use the data to improve products.
+const on = () => ready() && process.env.AI_DOCUMENTS === 'on';
+
 const FIELDS = ['id', 'name', 'program', 'start_date', 'end_date', 'grade'];
 const PROMPT = `You read certificates and offer letters. Copy only what is printed in the image.
 Reply with one JSON object and nothing else, with these keys:
@@ -25,10 +29,10 @@ export function compare(read, record) {
   }));
 }
 
-export function GET() { return reply(200, { ready: ready() }); }
+export function GET() { return reply(200, { ready: on() }); }
 
 export async function POST(request) {
-  if (!ready()) return reply(503, { error: 'OFF' });
+  if (!on()) return reply(503, { error: 'OFF' });
   let jpeg;
   try { jpeg = (await request.json()).jpeg; } catch { return reply(400, { error: 'BAD_FILE' }); }
   if (typeof jpeg !== 'string' || jpeg.length > 4_000_000 || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(jpeg)) return reply(400, { error: 'BAD_FILE' });

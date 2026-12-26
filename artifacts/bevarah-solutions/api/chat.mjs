@@ -4,12 +4,12 @@ import { allowed, ask, ready, reply } from './_ai.mjs';
 const FACTS = `Company: Bevarah Solutions Private Limited, a software product company in Srikakulam district, Andhra Pradesh, India. Founder: Ramu Bevara. MSME registered (UDYAM-AP-09-0074724).
 Products:
 - Bevarah LMS: a learning platform for colleges. Coding practice in Python, Java, C and C++, aptitude questions, timed tests, question bank, and Excel or PDF reports. In use at a college. Page: /lms
-- AI study plan and AI interview practice: in testing. Page: /ai
+- AI study plan and AI interview practice: live and free to try for people aged 18 or older. Page: /ai
 - Bevarah Verify: certificates and offer letters with an ID and QR code. Check one at /verify
 Internships: Java Development, Python Development, Data Science, Full Stack Development, AWS and Cloud, DevOps. Interns learn by working on a live project. A verifiable certificate is given when the work is complete. Apply at /internships
 Duration, dates, fee and stipend are explained in person before a student decides. No amounts are published. An internship is not a promise of a job.
 Workshops: taught in person at colleges. Full programs with practice are also available. Ask at /contact
-Contact: phone, WhatsApp, email hello@bevarahsolutions.com and a form, all at /contact`;
+Contact: phone, WhatsApp, email info@bevarahsolutions.com and a form, all at /contact`;
 
 const PAGES = ['/lms', '/ai', '/verify', '/internships', '/contact', '/about', '/technology'];
 const typed = (v, max) => (typeof v === 'string' ? v.replace(/[<>]/g, ' ').trim().slice(0, max) : '');

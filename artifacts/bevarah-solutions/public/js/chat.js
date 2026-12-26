@@ -64,7 +64,7 @@
       quick.append(b);
     });
     log.append(quick);
-    note.textContent = 'This is an automatic assistant and can be wrong. Please do not share personal details.';
+    note.textContent = 'Automatic assistant for people aged 18 or older. It can be wrong. Google processes and may use what you type, so do not share personal details.';
     fetch('/api/chat').then((r) => r.json()).then((r) => { ai = r.ready === true; }).catch(() => {});
   }
   function toggle(show) {

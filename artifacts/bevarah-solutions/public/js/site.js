@@ -100,7 +100,7 @@
         status.classList.add('bad');
         status.textContent = e.message === 'BAD_FILE' ? 'Please choose a PDF or Word file smaller than 5 MB.' : e.message === 'TOO_MANY'
           ? 'We have already received several messages from you. Please try again in an hour.'
-          : 'Your message was not sent. Please try again, or email hello@bevarahsolutions.com.';
+          : 'Your message was not sent. Please try again, or email info@bevarahsolutions.com.';
       }
       button.disabled = false;
     });

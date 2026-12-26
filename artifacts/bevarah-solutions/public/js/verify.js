@@ -38,7 +38,7 @@
       const d = await window.bevarahRpc('verify_document', { p_code: code });
       if (!d) {
         show('none', 'No record found', 'We have no document with the ID ' + code +
-          '. Check it against the document, or email hello@bevarahsolutions.com.');
+          '. Check it against the document, or email info@bevarahsolutions.com.');
         return;
       }
       const rows = [

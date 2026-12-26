@@ -183,7 +183,7 @@ window.BevarahPdf = (function () {
     para('We welcome you to the internship program and wish you a rewarding learning experience.');
     signature(doc, s, 240);
     proof(doc, d, 243);
-    const foot = [s.address && s.address.replace(/\s*\n\s*/g, ', '), 'hello@bevarahsolutions.com', 'www.bevarahsolutions.com'].filter(Boolean).join('  |  ');
+    const foot = [s.address && s.address.replace(/\s*\n\s*/g, ', '), 'info@bevarahsolutions.com', 'www.bevarahsolutions.com'].filter(Boolean).join('  |  ');
     text(doc, COMPANY + (s.cin ? '  |  CIN ' + s.cin : ''), CENTER, 279, 'bold', 8.5, INK, { align: 'center' });
     doc.setFont('normal', 'normal'); doc.setFontSize(7.5);
     text(doc, doc.splitTextToSize(foot, 150), CENTER, 283.5, 'normal', 7.5, INK, { align: 'center', lineHeightFactor: 1.3 });

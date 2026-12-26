@@ -180,9 +180,16 @@
       d.revoked_at = d.revoked_at ? null : new Date().toISOString();
       row.replaceWith(recordRow(d));
     }));
+    const remove = el('button', { type: 'button', className: 'link danger', textContent: 'Delete' });
+    remove.setAttribute('aria-label', 'Delete ' + d.code + ' for ' + d.person_name);
+    remove.addEventListener('click', guard(async () => {
+      if (!window.confirm('Delete this ' + TYPES[d.doc_type].toLowerCase() + ' for ' + d.person_name + ' (' + d.code + ')?\n\nThis cannot be undone. Anyone who scans its QR code will see "not found".\n\nIf you already gave this document to someone, use Withdraw instead.')) return;
+      await rpc('delete_document', { p_code: d.code });
+      await loadRecords(true);
+    }));
     const cells = [d.person_name, TYPES[d.doc_type], d.program, el('code', { textContent: d.code }), day(d.issue_date),
       d.revoked_at ? el('span', { className: 'tag bad', textContent: 'Withdrawn' }) : el('span', { className: 'tag', textContent: 'Valid' }),
-      el('div', { className: 'actions' }, pdf, toggle)];
+      el('div', { className: 'actions' }, pdf, toggle, remove)];
     cells.forEach((c) => row.append(el('td', {}, c)));
     return row;
   }

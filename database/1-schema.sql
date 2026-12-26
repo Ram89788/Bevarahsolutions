@@ -221,6 +221,14 @@ begin
   if not found then raise exception 'NOT_FOUND'; end if;
 end $$;
 
+create or replace function public.delete_document(p_code text) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  perform public.require_admin();
+  delete from public.documents where code = p_code;
+  if not found then raise exception 'NOT_FOUND'; end if;
+end $$;
+
 create or replace function public.list_enquiries() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -268,7 +276,7 @@ revoke execute on function
   public.verify_document(text), public.company_info(),
   public.submit_enquiry(text,text,text,text,text,text,text,text),
   public.issue_documents(jsonb,jsonb), public.list_documents(text,text,int,int),
-  public.set_revoked(text,boolean,text), public.list_enquiries(),
+  public.set_revoked(text,boolean,text), public.delete_document(text), public.list_enquiries(),
   public.set_enquiry_done(bigint,boolean), public.delete_enquiry(bigint),
   public.get_settings(), public.save_settings(jsonb)
 from public, anon, authenticated;
@@ -278,7 +286,7 @@ grant execute on function public.verify_document(text), public.company_info(),
 
 grant execute on function
   public.issue_documents(jsonb,jsonb), public.list_documents(text,text,int,int),
-  public.set_revoked(text,boolean,text), public.list_enquiries(),
+  public.set_revoked(text,boolean,text), public.delete_document(text), public.list_enquiries(),
   public.set_enquiry_done(bigint,boolean), public.delete_enquiry(bigint),
   public.get_settings(), public.save_settings(jsonb), public.is_admin()
 to authenticated;

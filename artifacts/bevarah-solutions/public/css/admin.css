@@ -34,3 +34,4 @@ td{padding:8px 14px 8px 0;border-bottom:1px solid #e3e5ee;vertical-align:middle}
 td .actions{flex-wrap:nowrap}
 td:nth-child(5){white-space:nowrap}
 table{min-width:1060px}
+.link.danger{color:var(--bad)}

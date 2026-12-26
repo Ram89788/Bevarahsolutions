@@ -50,12 +50,28 @@ window.BevarahPdf = (function () {
     doc.setFont(font, 'normal'); doc.setFontSize(size); doc.setTextColor(...color);
     doc.text(str, x, y, opts || {});
   }
-  // Places a picture inside a box without stretching it. align: 'left' and the bottom edge.
-  function picture(doc, data, x, y, w, h) {
-    const p = doc.getImageProperties(data);
-    const k = Math.min(w / p.width, h / p.height);
-    doc.addImage(data, p.fileType, x, y + h - p.height * k, p.width * k, p.height * k, undefined, 'FAST');
+  // Draws a picture onto the matching piece of the page background and adds it as one small JPEG.
+  // PDFs store see-through pictures almost uncompressed, so this keeps the files small.
+  const load = (src) => new Promise((done, fail) => {
+    const img = new Image();
+    img.onload = () => done(img); img.onerror = () => fail(new Error('A picture could not be read'));
+    img.src = src;
+  });
+  async function flatten(src, box) { // box: [x, y, width, height, align] in mm
+    const [bg, img] = await Promise.all([load(art.background), load(src)]);
+    const [bx, by, bw, bh, align] = box;
+    const k = Math.min(bw / img.width, bh / img.height), w = img.width * k, h = img.height * k;
+    const x = align === 'center' ? bx + (bw - w) / 2 : bx, y = by + bh - h, dpmm = 10; // about 250 dots per inch
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * dpmm); c.height = Math.round(h * dpmm);
+    const g = c.getContext('2d'), sx = bg.width / 210, sy = bg.height / 297;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(bg, x * sx, y * sy, w * sx, h * sy, 0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    return { data: c.toDataURL('image/jpeg', 0.82), x, y, w, h };
   }
+  const place = (doc, p, name) => doc.addImage(p.data, 'JPEG', p.x, p.y, p.w, p.h, name, 'FAST');
   function qr(doc, code, x, y, size) {
     const q = window.qrcode(0, 'M');
     q.addData(verifyUrl(code)); q.make();
@@ -96,19 +112,13 @@ window.BevarahPdf = (function () {
     return y + lead;
   }
 
-  function base(doc, s, logoY, logoH) {
+  function base(doc, pics, kind) {
     doc.addImage(art.background, 'JPEG', 0, 0, 210, 297, 'bg', 'FAST');
-    if (s.logo) {
-      const p = doc.getImageProperties(s.logo), k = Math.min(70 / p.width, logoH / p.height);
-      doc.addImage(s.logo, p.fileType, CENTER - p.width * k / 2, logoY, p.width * k, p.height * k, undefined, 'FAST');
-    } else {
-      const w = logoH * 466 / 551;
-      doc.addImage(art.symbol, 'PNG', CENTER - w / 2, logoY, w, logoH, 'symbol', 'FAST');
-    }
+    place(doc, pics[kind + 'Logo'], kind + 'Logo');
   }
-  function signature(doc, s, y) {
+  function signature(doc, s, y, pics, kind) {
     const cx = 160;
-    if (s.signature) picture(doc, s.signature, 130, y - 16, 60, 15);
+    if (pics[kind + 'Sign']) place(doc, pics[kind + 'Sign'], kind + 'Sign');
     doc.setDrawColor(70, 76, 105); doc.setLineWidth(0.35); doc.line(128, y, 192, y);
     text(doc, s.signatory_name, cx, y + 5, 'bold', 11, INK, { align: 'center' });
     text(doc, s.signatory_title, cx, y + 9.5, 'normal', 9, INK, { align: 'center' });
@@ -122,9 +132,9 @@ window.BevarahPdf = (function () {
     text(doc, UDYAM, 46, y + 23, 'normal', 8.5, INK);
   }
 
-  function certificate(doc, d, s) {
+  function certificate(doc, d, s, pics) {
     const workshop = d.doc_type === 'workshop_certificate';
-    base(doc, s, 10, 34);
+    base(doc, pics, 'cert');
     if (!s.logo) text(doc, 'BEVARAH SOLUTIONS', CENTER, 52, 'bold', 14, INK, { align: 'center' });
     text(doc, 'CERTIFICATE', CENTER, 74, 'bold', 40, TITLE, { align: 'center' });
     text(doc, !workshop ? 'OF ACHIEVEMENT' : d.award === 'participation' ? 'OF PARTICIPATION' : 'OF COMPLETION',
@@ -146,7 +156,7 @@ window.BevarahPdf = (function () {
     if (d.grade) facts.push('Grade: **' + d.grade + '**.');
     if (facts.length) y = rich(doc, facts.join(' '), LEFT, y, width, size, lead) + 5;
     rich(doc, 'We wish them all the best in their future endeavours.', LEFT, y, width, size, lead);
-    signature(doc, s, 226);
+    signature(doc, s, 226, pics, 'cert');
     proof(doc, d, 240);
   }
 
@@ -156,8 +166,8 @@ window.BevarahPdf = (function () {
     return days < 14 ? days + (days === 1 ? ' day' : ' days') : n + ' weeks';
   }
 
-  function offerLetter(doc, d, s) {
-    base(doc, s, 5, 28);
+  function offerLetter(doc, d, s, pics) {
+    base(doc, pics, 'offer');
     text(doc, 'BEVARAH SOLUTIONS PRIVATE LIMITED', CENTER, 41, 'bold', 17, INK, { align: 'center' });
     text(doc, 'INTERNSHIP OFFER LETTER', LEFT, 53, 'bold', 15, BLUE);
     const width = RIGHT - LEFT;
@@ -181,7 +191,7 @@ window.BevarahPdf = (function () {
     para('Once you have completed the internship requirements, you will be eligible to receive an **Internship Completion Certificate** from **' + COMPANY + '**.');
     para('This internship is for learning, practical exposure and skill development. Completing it is not an offer of employment and does not guarantee employment with us or any other organization.');
     para('We welcome you to the internship program and wish you a rewarding learning experience.');
-    signature(doc, s, 240);
+    signature(doc, s, 240, pics, 'offer');
     proof(doc, d, 243);
     const foot = [s.address && s.address.replace(/\s*\n\s*/g, ', '), 'info@bevarahsolutions.com', 'www.bevarahsolutions.com'].filter(Boolean).join('  |  ');
     text(doc, COMPANY + (s.cin ? '  |  CIN ' + s.cin : ''), CENTER, 279, 'bold', 8.5, INK, { align: 'center' });
@@ -192,10 +202,18 @@ window.BevarahPdf = (function () {
   // docs: rows from the database. Returns one PDF holding all of them.
   async function build(docs, settings) {
     await Promise.all([loadFonts(), loadArt()]);
+    const pics = {
+      certLogo: await flatten(settings.logo || art.symbol, [70, 10, 70, 34, 'center']),
+      offerLogo: await flatten(settings.logo || art.symbol, [70, 5, 70, 28, 'center'])
+    };
+    if (settings.signature) {
+      pics.certSign = await flatten(settings.signature, [130, 210, 60, 15]);
+      pics.offerSign = await flatten(settings.signature, [130, 224, 60, 15]);
+    }
     const doc = newDoc('portrait');
     docs.forEach((d, i) => {
       if (i) doc.addPage('a4', 'portrait');
-      (d.doc_type === 'offer_letter' ? offerLetter : certificate)(doc, d, settings);
+      (d.doc_type === 'offer_letter' ? offerLetter : certificate)(doc, d, settings, pics);
     });
     doc.setProperties({ title: docs.length === 1 ? docs[0].code : 'Bevarah documents', author: COMPANY });
     return doc;

@@ -8,6 +8,11 @@
       "source": "/programs",
       "destination": "/internships",
       "permanent": false
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "cleanUrls": true,
